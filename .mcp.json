@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "oracle-dev": {
+      "command": "D:\\Tools\\oracle-mcp-dev\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "oracle_dev_mcp"],
+      "env": {
+        "PYTHONPATH": "D:\\Tools\\oracle-mcp-dev\\src",
+        "ORACLE_DEV_USER": "${ORACLE_DEV_USER}",
+        "ORACLE_DEV_PASSWORD": "${ORACLE_DEV_PASSWORD}",
+        "ORACLE_DEV_DSN": "${ORACLE_DEV_DSN}",
+        "ORACLE_DEV_CLIENT_LIB": "${ORACLE_DEV_CLIENT_LIB}"
+      }
+    }
+  }
+}

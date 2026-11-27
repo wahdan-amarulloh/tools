@@ -1,0 +1,11 @@
+{
+  "enableAllProjectMcpServers": false,
+  "enabledMcpjsonServers": ["oracle-dev"],
+  "permissions": {
+    "allow": [
+      "mcp__oracle-dev__list_objects",
+      "mcp__oracle-dev__run_query",
+      "mcp__oracle-dev__get_ddl"
+    ]
+  }
+}

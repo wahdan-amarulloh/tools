@@ -1,0 +1,28 @@
+[project]
+name = "oracle-dev-mcp"
+version = "0.1.0"
+description = "Read-only window from Claude Code into the Oracle 11g Dev Database"
+requires-python = ">=3.10"
+dependencies = ["mcp>=2.0", "oracledb>=2.0"]
+
+[project.scripts]
+oracle-dev = "oracle_dev_mcp.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+# Every test here drives the recording stand-in, so the default run needs no
+# Oracle client library and no database. The live smoke checks in tests/live are
+# the only ones that reach the real Dev Database; they are marked `live` and
+# excluded here, so they run only when asked for with `-m live`.
+addopts = ["-m", "not live"]
+markers = [
+    "live: reaches the real Dev Database; read-only, on demand, never in the default run",
+]
